@@ -56,8 +56,12 @@ export default function Contact() {
     setErrorMessage('')
 
     try {
-      // Using Formspree - replace with your form ID
-      const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      // Using Formspree - set NEXT_PUBLIC_FORMSPREE_ID in .env.local
+      const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID
+      if (!formspreeId) {
+        throw new Error('Contact form not configured')
+      }
+      const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
