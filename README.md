@@ -1,36 +1,183 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yash Miyatra - Portfolio Website
 
-## Getting Started
+A modern, dark-themed developer portfolio built with Next.js 15, TypeScript, and Tailwind CSS. Features a terminal-inspired aesthetic with glassmorphism cards and smooth animations.
 
-First, run the development server:
+![Portfolio Preview](public/og-image.png)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Features
+
+- **Dark Developer Aesthetic**: Deep charcoal background with electric cyan and warm amber accents
+- **Responsive Design**: Fully optimized for all screen sizes
+- **Particle Background**: Interactive constellation effect (respects `prefers-reduced-motion`)
+- **Glassmorphism UI**: Modern glass-effect cards with subtle blur
+- **Terminal Elements**: Code-style displays and terminal prompts
+- **Smooth Animations**: Framer Motion powered transitions
+- **SEO Optimized**: Full metadata, sitemap, and robots.txt
+- **Accessibility First**: Proper focus states, keyboard navigation, and ARIA labels
+- **Static Generation**: Pre-rendered pages for fast load times
+
+## 📋 Pages
+
+- `/` - Homepage with all sections
+- `/projects` - Filterable projects gallery
+- `/projects/[slug]` - Individual project case studies
+
+## 🛠️ Tech Stack
+
+| Category | Technology |
+|----------|------------|
+| Framework | Next.js 15 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 |
+| Animations | Framer Motion |
+| Icons | Lucide React |
+| Deployment | Vercel (recommended) |
+
+## 📁 Project Structure
+
+```
+portfolio/
+├── app/
+│   ├── layout.tsx         # Root layout with fonts & metadata
+│   ├── page.tsx           # Homepage
+│   ├── not-found.tsx      # 404 page
+│   ├── sitemap.ts         # Dynamic sitemap
+│   ├── robots.ts          # Robots.txt
+│   ├── globals.css        # Global styles & theme tokens
+│   └── projects/
+│       ├── page.tsx       # Projects index
+│       └── [slug]/page.tsx # Case study template
+├── components/
+│   ├── Navbar.tsx         # Sticky navigation
+│   ├── Hero.tsx           # Hero section with particles
+│   ├── Highlights.tsx     # Stats/proof strip
+│   ├── About.tsx          # About section with terminal card
+│   ├── Skills.tsx         # Skills grid by category
+│   ├── Experience.tsx     # Timeline component
+│   ├── FeaturedProjects.tsx # Featured projects grid
+│   ├── Contact.tsx        # Contact form
+│   ├── Footer.tsx         # Site footer
+│   └── ui/                # Reusable UI components
+├── lib/
+│   ├── data.ts            # Resume & project data
+│   └── utils.ts           # Utility functions
+└── types/
+    └── index.ts           # TypeScript definitions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Getting Started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Prerequisites
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js 18+
+- npm or yarn
 
-## Learn More
+### Installation
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# Clone the repository
+git clone https://github.com/miyatrayash/portfolio.git
+cd portfolio
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Install dependencies
+npm install
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Start development server
+npm run dev
+```
 
-## Deploy on Vercel
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Build for Production
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm start
+```
+
+## ⚙️ Configuration
+
+### Update Personal Info
+
+Edit `lib/data.ts` to update:
+- Personal information
+- Skills
+- Work experience
+- Projects
+- Social links
+
+### Contact Form
+
+The contact form uses Formspree. To enable:
+
+1. Create a free account at [Formspree](https://formspree.io)
+2. Create a new form
+3. Replace `YOUR_FORM_ID` in `components/Contact.tsx` with your form ID:
+
+```typescript
+const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+```
+
+### Resume
+
+Place your resume PDF at `public/resume.pdf`
+
+### Fonts
+
+Fonts are loaded via `next/font/google`:
+- **Headings**: Space Grotesk
+- **Body**: Inter
+- **Code**: JetBrains Mono
+
+### Colors
+
+Theme colors are defined in `app/globals.css`:
+
+```css
+:root {
+  --accent-cyan: #00d9ff;
+  --accent-amber: #ffb800;
+  --background: #0a0d14;
+  /* ... more colors */
+}
+```
+
+## 🌐 Deployment
+
+### Vercel (Recommended)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/miyatrayash/portfolio)
+
+1. Push to GitHub
+2. Import in Vercel
+3. Deploy
+
+### Other Platforms
+
+The site is fully static and can be deployed to:
+- Netlify
+- GitHub Pages
+- Railway
+- Cloudflare Pages
+
+## 📊 Performance
+
+Target Lighthouse scores:
+- Performance: > 90
+- Accessibility: > 95
+- Best Practices: > 95
+- SEO: > 95
+
+## 📝 License
+
+MIT License - feel free to use this template for your own portfolio!
+
+## 🙏 Acknowledgments
+
+- Design inspired by modern developer portfolios
+- Icons by [Lucide](https://lucide.dev)
+- Fonts from [Google Fonts](https://fonts.google.com)
+
+---
+
+Built with ❤️ by [Yash Miyatra](https://linkedin.com/in/miyatrayash)
